@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Mingzhe Wang's research portfolio in wearable bioelectronics, wireless electrophysiology, and embedded systems.">
+<meta name="theme-color" content="#132b2c">
+<title>Mingzhe Wang | Bioelectronics Portfolio</title>
+<link rel="stylesheet" href="./style.css">
+<script src="./portfolio.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell top-inner">
+  <a href="#home" class="wordmark">Mingzhe Wang</a>
+  <nav aria-label="Page sections"><a href="#projects">Projects</a><a href="#platform">Data platform</a><a href="#research">Research</a></nav>
+</div></header>
+<main id="main">
+<section class="hero" id="home" aria-labelledby="title">
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Hardware research portfolio</p>
+      <h1 id="title">Wearable<br>bioelectronics</h1>
+      <p class="intro">I design circuits and embedded systems that record physiological signals during movement, in wearable experiments, and over extended sessions.</p>
+      <a class="button" href="#projects">Explore the projects</a>
+    </div>
+    <figure class="scope">
+      <div class="scope-head"><span>From electrode to waveform</span><span class="scope-tag">Signal path</span></div>
+      <canvas id="hero-wave" aria-hidden="true"></canvas>
+      <figcaption><span class="scope-note">Illustrative waveform</span><span>Acquisition · Firmware · Analysis</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="shell section" id="projects" aria-labelledby="projects-title">
+  <header class="section-head"><h2 id="projects-title">Selected hardware</h2><p>Three devices designed around different recording conditions.</p></header>
+  <article class="lead-card" id="ecg">
+    <div class="lead-body">
+      <p class="eyebrow tag">Motion-resilient ECG</p>
+      <h3>A wireless ECG patch for running</h3>
+      <p>A foam-encapsulated patch records single-lead ECG on the body. The conformal electrode and packaging help limit movement at the skin interface, while a single-lead model targets residual motion artifacts.</p>
+      <p><strong>My work</strong> included circuit and PCB design, firmware, packaging, and signal analysis. I tested the patch in a marathon.</p>
+    </div>
+    <div class="metrics" aria-label="ECG patch specifications">
+      <div><strong>2.9 <small>g</small></strong><span>Device mass with encapsulation</span></div>
+      <div><strong>250 <small>Hz</small></strong><span>ECG sampling rate</span></div>
+      <div class="parts"><b>ADS1292</b><b>nRF52832</b></div>
+    </div>
+  </article>
+  <div class="project-grid">
+    <article class="project" id="ar">
+      <p class="eyebrow tag">Wireless EEG</p>
+      <h3>Waveguide AR glasses with 16-channel EEG</h3>
+      <p>The glasses bring image display and EEG acquisition together for visual imagery experiments. Magnetic electrode modules can be replaced independently of the electronics.</p>
+      <p><strong>My work</strong> covered the optical-engine driver and EEG acquisition boards, firmware for both boards, flexible interconnect, and a custom 3D-printed frame.</p>
+      <div class="parts"><b>2 × ADS1298</b><b>nRF52840</b><b>16 channels</b></div>
+    </article>
+    <article class="project" id="heater">
+      <p class="eyebrow tag">EMG-triggered actuation</p>
+      <h3>Muscle fatigue sensing and thin-film heating</h3>
+      <p>A wearable prototype uses surface EMG to detect muscle fatigue and trigger a liquid-metal thin-film heater. A dedicated driver supplies constant current to the heater.</p>
+      <p><strong>My work</strong> included the driver, EMG acquisition circuitry, PCB design, and firmware for acquisition and temperature control.</p>
+      <div class="parts"><b>ADS1292</b><b>nRF52832</b></div>
+    </article>
+  </div>
+</section>
+
+<section class="platform section" id="platform" aria-labelledby="platform-title">
+  <div class="shell">
+    <header class="section-head"><h2 id="platform-title">Wireless acquisition and cloud monitoring</h2><p>From live recordings to event-aligned analysis.</p></header>
+    <div class="platform-grid">
+      <div class="platform-copy">
+        <p>I developed a wireless acquisition platform for up to <strong>16 channels</strong> of EEG, ECG, or EMG across recording configurations. The acquisition hardware measures impedance and battery level during extended sessions.</p>
+        <p>I built a <strong>Tencent Cloud</strong> backend for signal storage and analysis, with live monitoring in a WeChat Mini Program and on a desktop. The phone interface also supports over-the-air firmware updates.</p>
+        <p>For steady-state visual evoked potential (SSVEP) experiments, I aligned visual stimulus markers with EEG samples so recordings could be retrieved by trial and analyzed against the displayed stimulus.</p>
+      </div>
+      <div class="flow">
+        <div class="flow-title">Explore the recording workflow</div>
+        <div class="steps" role="group" aria-label="Recording workflow stages">
+          <button type="button" aria-pressed="true" data-step="acquire">Acquire</button>
+          <button type="button" aria-pressed="false" data-step="monitor">Monitor</button>
+          <button type="button" aria-pressed="false" data-step="analyze">Analyze</button>
+        </div>
+        <div class="flow-panel" aria-live="polite">
+          <span class="flow-kicker" id="flow-kicker">Acquisition board</span>
+          <h3 id="flow-quote">Capture and check the signal</h3>
+          <p id="flow-description">Read the biopotential channels, check electrode impedance and battery level, and stream samples wirelessly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="shell section research" id="research" aria-labelledby="research-title">
+  <header class="section-head"><h2 id="research-title">Related research</h2></header>
+  <ul class="research-list">
+    <li><a href="https://doi.org/10.1117/12.3005132">Monitoring of pulse signals with flexible paper-based graphene sensor</a><span>Proceedings of SPIE · 2023 · First author</span></li>
+    <li><a href="https://doi.org/10.1002/smll.202407996">Paintable hydrogels for wireless electrophysiological monitoring</a><span>Small · 2025</span></li>
+    <li><a href="https://doi.org/10.1016/j.bios.2025.118302">Breathable gelatin films for wireless sleep and cardiac monitoring</a><span>Biosensors and Bioelectronics · 2026</span></li>
+  </ul>
+  <a class="scholar" href="https://scholar.google.com/citations?user=frK-76YAAAAJ">Google Scholar profile</a>
+</section>
+</main>
+<footer><div class="shell"><span>Mingzhe Wang</span><span>Guangdong Technion – Israel Institute of Technology</span></div></footer>
+</body>
+</html>
