@@ -1,107 +1,510 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Mingzhe Wang's research portfolio in wearable bioelectronics, wireless electrophysiology, and embedded systems.">
-<meta name="theme-color" content="#132b2c">
-<title>Mingzhe Wang | Bioelectronics Portfolio</title>
-<link rel="stylesheet" href="./style.css">
-<script src="./portfolio.js" defer></script>
-</head>
+<html lang="en" data-immersive-translate-page-theme="light"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Mingzhe Wang’s selected hardware projects in wearable bioelectronics and electrophysiology.">
+  <title>Mingzhe Wang | Hardware Portfolio</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./portfolio.js" defer=""></script>
+<style data-id="immersive-translate-input-injected-css"></style></head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="shell top-inner">
-  <a href="#home" class="wordmark">Mingzhe Wang</a>
-  <nav aria-label="Page sections"><a href="#projects">Projects</a><a href="#platform">Data platform</a><a href="#research">Research</a></nav>
-</div></header>
-<main id="main">
-<section class="hero" id="home" aria-labelledby="title">
-  <div class="shell hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow">Hardware research portfolio</p>
-      <h1 id="title">Wearable<br>bioelectronics</h1>
-      <p class="intro">I design circuits and embedded systems that record physiological signals during movement, in wearable experiments, and over extended sessions.</p>
-      <a class="button" href="#projects">Explore the projects</a>
-    </div>
-    <figure class="scope">
-      <div class="scope-head"><span>From electrode to waveform</span><span class="scope-tag">Signal path</span></div>
-      <canvas id="hero-wave" aria-hidden="true"></canvas>
-      <figcaption><span class="scope-note">Illustrative waveform</span><span>Acquisition · Firmware · Analysis</span></figcaption>
-    </figure>
+<a class="skip" href="#main">Skip to project</a>
+<header class="page-header">
+  <div class="header-inner">
+    <a class="name" href="#ecg">Mingzhe Wang</a>
+    <a href="https://scholar.google.com/citations?user=frK-76YAAAAJ">Google Scholar</a>
   </div>
-</section>
+</header>
+<div class="project-layout">
+  <aside class="sidebar">
+    <nav aria-label="Projects">
+      <p class="nav-heading">Projects</p>
+      <a href="#ecg" data-project-link="ecg">Marathon ECG</a>
+      <a href="#ar" data-project-link="ar">AR EEG glasses</a>
+      <a href="#platform" data-project-link="platform">Cloud monitoring</a>
+    </nav>
+    <nav class="chapter-nav" aria-label="On this page">
+      <p class="nav-heading">On this page</p>
+      <a href="#ecg-overview" data-section-link="overview">Project overview</a>
+      <a href="#ecg-system" data-section-link="system">The system</a>
+      <a href="#ecg-features" data-section-link="features">Key features</a>
+      <a href="#ecg-contribution" data-section-link="contribution">My contributions</a>
+      <a href="#ecg-workflow" data-section-link="workflow">System workflow</a>
+      <a href="#ecg-hardware" data-section-link="hardware">Hardware design</a>
+    </nav>
+  </aside>
 
-<section class="shell section" id="projects" aria-labelledby="projects-title">
-  <header class="section-head"><h2 id="projects-title">Selected hardware</h2><p>Three devices designed around different recording conditions.</p></header>
-  <article class="lead-card" id="ecg">
-    <div class="lead-body">
-      <p class="eyebrow tag">Motion-resilient ECG</p>
-      <h3>A wireless ECG patch for running</h3>
-      <p>A foam-encapsulated patch records single-lead ECG on the body. The conformal electrode and packaging help limit movement at the skin interface, while a single-lead model targets residual motion artifacts.</p>
-      <p><strong>My work</strong> included circuit and PCB design, firmware, packaging, and signal analysis. I tested the patch in a marathon.</p>
-    </div>
-    <div class="metrics" aria-label="ECG patch specifications">
-      <div><strong>2.9 <small>g</small></strong><span>Device mass with encapsulation</span></div>
-      <div><strong>250 <small>Hz</small></strong><span>ECG sampling rate</span></div>
-      <div class="parts"><b>ADS1292</b><b>nRF52832</b></div>
-    </div>
-  </article>
-  <div class="project-grid">
-    <article class="project" id="ar">
-      <p class="eyebrow tag">Wireless EEG</p>
-      <h3>Waveguide AR glasses with 16-channel EEG</h3>
-      <p>The glasses bring image display and EEG acquisition together for visual imagery experiments. Magnetic electrode modules can be replaced independently of the electronics.</p>
-      <p><strong>My work</strong> covered the optical-engine driver and EEG acquisition boards, firmware for both boards, flexible interconnect, and a custom 3D-printed frame.</p>
-      <div class="parts"><b>2 × ADS1298</b><b>nRF52840</b><b>16 channels</b></div>
-    </article>
-    <article class="project" id="heater">
-      <p class="eyebrow tag">EMG-triggered actuation</p>
-      <h3>Muscle fatigue sensing and thin-film heating</h3>
-      <p>A wearable prototype uses surface EMG to detect muscle fatigue and trigger a liquid-metal thin-film heater. A dedicated driver supplies constant current to the heater.</p>
-      <p><strong>My work</strong> included the driver, EMG acquisition circuitry, PCB design, and firmware for acquisition and temperature control.</p>
-      <div class="parts"><b>ADS1292</b><b>nRF52832</b></div>
-    </article>
-  </div>
-</section>
-
-<section class="platform section" id="platform" aria-labelledby="platform-title">
-  <div class="shell">
-    <header class="section-head"><h2 id="platform-title">Wireless acquisition and cloud monitoring</h2><p>From live recordings to event-aligned analysis.</p></header>
-    <div class="platform-grid">
-      <div class="platform-copy">
-        <p>I developed a wireless acquisition platform for up to <strong>16 channels</strong> of EEG, ECG, or EMG across recording configurations. The acquisition hardware measures impedance and battery level during extended sessions.</p>
-        <p>I built a <strong>Tencent Cloud</strong> backend for signal storage and analysis, with live monitoring in a WeChat Mini Program and on a desktop. The phone interface also supports over-the-air firmware updates.</p>
-        <p>For steady-state visual evoked potential (SSVEP) experiments, I aligned visual stimulus markers with EEG samples so recordings could be retrieved by trial and analyzed against the displayed stimulus.</p>
-      </div>
-      <div class="flow">
-        <div class="flow-title">Explore the recording workflow</div>
-        <div class="steps" role="group" aria-label="Recording workflow stages">
-          <button type="button" aria-pressed="true" data-step="acquire">Acquire</button>
-          <button type="button" aria-pressed="false" data-step="monitor">Monitor</button>
-          <button type="button" aria-pressed="false" data-step="analyze">Analyze</button>
-        </div>
-        <div class="flow-panel" aria-live="polite">
-          <span class="flow-kicker" id="flow-kicker">Acquisition board</span>
-          <h3 id="flow-quote">Capture and check the signal</h3>
-          <p id="flow-description">Read the biopotential channels, check electrode impedance and battery level, and stream samples wirelessly.</p>
+  <main id="main">
+    <article class="project" id="ecg" aria-labelledby="ecg-title" data-project="">
+      <div class="ecg-hero">
+        <header class="project-intro">
+          <h1 id="ecg-title">Wireless ECG patch for marathon running</h1>
+          <p class="summary">A lightweight, single-lead ECG patch designed for recording during running.</p>
+          <dl class="project-meta">
+            <div><dt>Role</dt><dd>Hardware lead since April 2025</dd></div>
+            <div><dt>Key components</dt><dd>ADS1292 · nRF52832</dd></div>
+          </dl>
+        </header>
+        <div class="project-cover" data-cover="">
+          <figure class="portfolio-media ecg-media" style="--ecg-image-width:376.25px">
+            <a href="./media/ecg/patch-prototype.png" target="_blank" rel="noopener" aria-label="View patch prototype at full size"><img src="./media/ecg/patch-prototype.png" alt="Assembled ECG patch shown flat and during twisting" width="449" height="316" decoding="async"></a>
+          </figure>
         </div>
       </div>
-    </div>
-  </div>
-</section>
 
-<section class="shell section research" id="research" aria-labelledby="research-title">
-  <header class="section-head"><h2 id="research-title">Related research</h2></header>
-  <ul class="research-list">
-    <li><a href="https://doi.org/10.1117/12.3005132">Monitoring of pulse signals with flexible paper-based graphene sensor</a><span>Proceedings of SPIE · 2023 · First author</span></li>
-    <li><a href="https://doi.org/10.1002/smll.202407996">Paintable hydrogels for wireless electrophysiological monitoring</a><span>Small · 2025</span></li>
-    <li><a href="https://doi.org/10.1016/j.bios.2025.118302">Breathable gelatin films for wireless sleep and cardiac monitoring</a><span>Biosensors and Bioelectronics · 2026</span></li>
-  </ul>
-  <a class="scholar" href="https://scholar.google.com/citations?user=frK-76YAAAAJ">Google Scholar profile</a>
-</section>
-</main>
-<footer><div class="shell"><span>Mingzhe Wang</span><span>Guangdong Technion – Israel Institute of Technology</span></div></footer>
-</body>
-</html>
+      <div class="project-body">
+        <section class="chapter" id="ecg-overview" aria-labelledby="ecg-overview-title" data-section="overview">
+          <h2 id="ecg-overview-title">Project overview</h2>
+          <p>We developed a wireless ECG patch for sustained exercise. Running can disturb the skin–electrode contact and introduce periodic interference into the recording. A soft, locally integrated patch acquires and streams the ECG, and an ECG-only algorithm suppresses residual motion artifacts after acquisition.</p>
+          <div class="section-media"></div>
+        </section>
+
+        <section class="chapter" id="ecg-system" aria-labelledby="ecg-system-title" data-section="system">
+          <h2 id="ecg-system-title">The system</h2>
+          <p>The wireless ECG patch integrates a single-lead ECG front end, a Bluetooth Low Energy module, and a battery-powered voltage regulator on one flexible PCB designed for recording during running.</p>
+          <div class="section-media">
+            <figure class="portfolio-media ecg-media" style="--ecg-image-width:420.364px">
+              <a href="./media/ecg/patch-exploded-view.png" target="_blank" rel="noopener" aria-label="View patch architecture at full size"><img src="./media/ecg/patch-exploded-view.png" alt="Exploded view of the skin contacts, stretchable interconnect, flexible board, battery, and foam package" width="966" height="561" loading="lazy" decoding="async"></a>
+              <figcaption>Patch architecture and component integration</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter" id="ecg-features" aria-labelledby="ecg-features-title" data-section="features">
+          <h2 id="ecg-features-title">Key features</h2>
+          <dl class="ar-specs">
+            <div><dt>ECG acquisition</dt><dd>Single lead · 250 Hz</dd></div>
+            <div><dt>Wireless link</dt><dd>Bluetooth Low Energy</dd></div>
+            <div><dt>Inference input</dt><dd>ECG alone</dd></div>
+          </dl>
+          <div class="section-media"></div>
+        </section>
+
+        <section class="chapter" id="ecg-contribution" aria-labelledby="ecg-contribution-title" data-section="contribution">
+          <h2 id="ecg-contribution-title">My contributions</h2>
+          <p>I have served as hardware lead since April 2025, overseeing device preparation and application development.</p>
+          <h3>Main board design for miniaturization and integration</h3>
+          <p>I independently designed the hardware, from defining requirements to schematic capture, PCB layout, and routing in KiCad, accounting for ECG acquisition requirements and fabrication constraints. I developed the firmware in SEGGER Embedded Studio (SES) to acquire a single ECG lead with the ADS1292 and stream it to a smartphone over Bluetooth Low Energy using the nRF52832.</p>
+          <h3>Mobile application and artifact suppression</h3>
+          <p>I worked across the acquisition board, firmware, smartphone app, and signal processing. I designed the acquisition path so the app could work from a single ECG stream without a separate motion channel.</p>
+          <div class="section-media"></div>
+        </section>
+
+        <section class="chapter" id="ecg-workflow" aria-labelledby="ecg-workflow-title" data-section="workflow">
+          <h2 id="ecg-workflow-title">System workflow</h2>
+          <h3>Signal processing implementation</h3>
+          <h4>Motion guidance in training and ECG alone at inference</h4>
+          <p>Because the running recordings had no clean ECG reference, I used synchronized acceleration to identify step frequency and its harmonics. A rule-based teacher used these frequencies, ECG–acceleration agreement, and heartbeat protection rules to produce approximate targets for motion interference and baseline drift.</p>
+          <p>A one-dimensional residual U-Net estimates both components from ECG alone. At 250 Hz, it processes 8-second windows every 4 seconds and blends the predictions with Hann weights. The full pipeline refines the baseline using anchors before detected R peaks and subtracts the estimated motion and baseline components from the input.</p>
+          <h3>Firmware architecture</h3>
+          <ul>
+            <li>The SES firmware uses the ADS1292 data-ready signal to read samples over SPI and streams single-lead ECG at 250 Hz through the nRF52832 Bluetooth Low Energy link.</li>
+            <li>The smartphone application receives and records the stream, displays the waveform, and extracts R peaks and heart rate. The treadmill model evaluation was performed offline.</li>
+          </ul>
+          <div class="section-media">
+            <figure class="portfolio-media ecg-media" style="--ecg-image-width:329.959px">
+              <a href="./media/ecg/acquisition-block-diagram.png" target="_blank" rel="noopener" aria-label="View the acquisition block diagram at full size"><img src="./media/ecg/acquisition-block-diagram.png" alt="ECG acquisition, power management, SPI connection, and Bluetooth link to a computer or phone" width="651" height="365" loading="lazy" decoding="async"></a>
+              <figcaption>Acquisition and wireless transmission block diagram</figcaption>
+            </figure>
+          </div>
+          <h3>Experimental validation</h3>
+          <h4>Held-out treadmill recordings</h4>
+          <p>The offline comparison used the same inputs for the raw, high-pass, baseline-correction-only, model-only, and full-pipeline outputs. Across eight recordings held out at the file level, the full pipeline reduced residual ECG energy in acceleration-defined motion bands by a median of 23.0% relative to baseline correction alone on the custom electrode channel.</p>
+          <p>The median matched QRS amplitude was 0.913 times the input. At 5 km/h, motion-band energy fell by 41.2% versus baseline correction alone, while matched QRS amplitude was about 0.80 times the input. The conventional high-pass filter removed more baseline drift, whereas the full pipeline suppressed more motion-band energy at a cost to QRS amplitude.</p>
+          <h3>Motion performance</h3>
+          <p>I examined whether motion made individual beats difficult to distinguish, then used spectral measures to quantify the interference. The figures compare recording configurations; the held-out treadmill comparison above isolates the effect of changing the processing pipeline on the same ECG input.</p>
+          <div class="section-media">
+            <figure class="portfolio-media ecg-media" style="--ecg-image-width:552px">
+              <a href="./media/ecg/ecg-across-activities.png" target="_blank" rel="noopener" aria-label="View ECG waveforms at full size"><img src="./media/ecg/ecg-across-activities.png" alt="Representative ECG waveforms at rest, during running, jumping, and arm swing; boxes flag apparent missed beats or false peaks in commercial recordings" width="990" height="448" loading="lazy" decoding="async"></a>
+              <figcaption>Representative ECG waveforms across activities. The boxes mark apparent missed beats or false peaks, not detection accuracy.</figcaption>
+            </figure>
+            <figure class="portfolio-media ecg-media" style="--ecg-image-width:372.667px">
+              <a href="./media/ecg/spectrum-and-artifact-index.png" target="_blank" rel="noopener" aria-label="View the spectral comparison at full size"><img src="./media/ecg/spectrum-and-artifact-index.png" alt="ECG spectra and a comparison of the motion artifact index for commercial, RESIST, and rest conditions" width="751" height="411" loading="lazy" decoding="async"></a>
+              <figcaption>ECG spectra and motion artifact index. The displayed RESIST-ECG configuration has a lower index than the commercial configuration; this does not isolate the algorithm’s contribution.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter" id="ecg-hardware" aria-labelledby="ecg-hardware-title" data-section="hardware">
+          <h2 id="ecg-hardware-title">Hardware design</h2>
+          <h3>Component integration</h3>
+          <div class="ecg-board">
+            <ul>
+              <li>The 24-bit ADS1292 digitizes one differential ECG lead. Two 100 kΩ series resistors and a 1 nF differential capacitor filter the electrode inputs before conversion.</li>
+              <li>The right-leg drive (RLD) network uses a 2 MΩ resistor and a 510 pF capacitor in parallel. A dedicated pad connects the RLD output to an optional driven reference electrode.</li>
+              <li>The HJ-185IMH module reads ECG samples over SPI using a dedicated data-ready line and transmits them over Bluetooth Low Energy through its integrated antenna.</li>
+              <li>An LP5907 low-noise regulator provides a 3.3 V rail. A ferrite bead and local decoupling capacitors filter the branch supplying the ECG front end.</li>
+            </ul>
+            <figure class="portfolio-media ecg-media" style="--ecg-image-width:188.333px">
+              <a href="./media/ecg/flexible-acquisition-board.png" target="_blank" rel="noopener" aria-label="View the fabricated board at full size"><img src="./media/ecg/flexible-acquisition-board.png" alt="Fabricated flexible ECG acquisition board shown on a fingertip for scale" width="432" height="385" loading="lazy" decoding="async"></a>
+              <figcaption>Fabricated flexible ECG board</figcaption>
+            </figure>
+          </div>
+          <h3>PCB architecture</h3>
+          <ul>
+            <li>The board measures 27.77 × 10.32 mm. The KiCad stackup specifies four copper layers, polyimide dielectric, and a nominal thickness of 0.07 mm.</li>
+            <li>The electrode pads sit at opposite ends of the board. The analog front end, wireless module, and regulator occupy the central section.</li>
+            <li>The outer copper layers carry the routing. Bottom-layer ground pours provide return paths, and five ground vias connect the front end’s exposed pad to ground.</li>
+            <li>Rear-side SWD pads provide access for programming and debugging. Dedicated pads connect the battery supply and ground.</li>
+          </ul>
+          <div class="section-media">
+            <figure class="portfolio-media ecg-media" style="--ecg-image-width:332.333px">
+              <a href="./media/ecg/flexible-pcb-layout.png" target="_blank" rel="noopener" aria-label="View the PCB layout at full size"><img src="./media/ecg/flexible-pcb-layout.png" alt="KiCad layout showing the ECG pads, central electronics, and return paths" width="870" height="436" loading="lazy" decoding="async"></a>
+              <figcaption>Flexible PCB layout in KiCad</figcaption>
+            </figure>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <article class="project" id="ar" aria-labelledby="ar-title" data-project="">
+      <div class="ar-hero">
+        <header class="project-intro">
+          <h1 id="ar-title">Augmented reality glasses for decoding visual imagery from 16-channel EEG</h1>
+          <p class="summary">A wearable prototype that presents visual stimuli, records EEG wirelessly, and visualizes decoded imagery.</p>
+          <dl class="project-meta">
+            <div><dt>Role</dt><dd>Hardware lead since March 2026</dd></div>
+            <div><dt>Key components</dt><dd>ADS1298 · nRF52840 · JBD MicroLED</dd></div>
+          </dl>
+        </header>
+
+        <div class="project-cover" data-cover="">
+          <div class="cover-placeholder">Project cover photo</div>
+          <figure class="portfolio-media">
+            <img src="./media/ar/ar-glasses-cover.jpg" alt="AR glasses hardware prototype overview" width="1024" height="1536" fetchpriority="high" decoding="async">
+          </figure>
+        </div>
+      </div>
+
+      <div class="project-body">
+        <section class="chapter" id="ar-overview" aria-labelledby="ar-overview-title" data-section="overview">
+          <h2 id="ar-overview-title">Project overview</h2>
+          <p>I co-led this project and share first authorship. We developed a pair of AR glasses designed for the decoding and visualization of visual imagery. While presenting visual stimuli, the glasses simultaneously capture 16-channel EEG signals, which are then analyzed via a cloud-based platform. We employ machine learning models to identify the content of a user’s mental imagery from these EEG signals and visualize the results. The hardware consists of a 16-channel EEG acquisition board, a programmable optical engine driver board, and optical waveguide lenses, with the two circuit boards connected via a flexible circuit. The EEG electrodes utilize detachable magnetic connectors, allowing for individual replacement. The acquisition board transmits EEG data wirelessly via Bluetooth, enabling the device to function simultaneously as an image display and an EEG recording system.</p>
+          <div class="section-media"></div>
+        </section>
+
+        <section class="chapter" id="ar-system" aria-labelledby="ar-system-title" data-section="system">
+          <h2 id="ar-system-title">The system</h2>
+          <h3>Component integration</h3>
+          <p>The system uses two custom PCBs connected by an 18-pin flexible cable. The WS16 GTIIT acquisition board digitizes electrode signals and transmits the data over Bluetooth Low Energy. The JBD Driver v0p4 board generates the display supply rails and translates SPI signals for the MicroLED optical module.</p>
+          <div class="ar-board">
+            <div>
+              <h4>16-channel acquisition board</h4>
+              <ul>
+                <li>Two ADS1298CZXGT analog front ends, each with eight 24-bit simultaneous-sampling channels, provide 16 biopotential acquisition channels in total.</li>
+                <li>The HJ-840 module, based on the Nordic nRF52840, reads ADC data over SPI, transmits samples over Bluetooth Low Energy, and controls the display driver.</li>
+                <li>The LP5907 low-noise LDO provides a 3.3 V analog supply for the ADS1298 devices.</li>
+                <li>Onboard RC input filters attenuate high-frequency interference, and a right-leg drive (RLD) feedback circuit helps suppress common-mode interference.</li>
+              </ul>
+            </div>
+            <div class="section-media ar-board-image">
+              <figure class="portfolio-media">
+                <a href="./media/ar/ws16-acquisition-board.png" target="_blank" rel="noopener" aria-label="View WS16 GTIIT 16-channel acquisition board at full size"><img src="./media/ar/ws16-acquisition-board.png" alt="WS16 GTIIT 16-channel acquisition board" width="446" height="207" loading="lazy" decoding="async"></a>
+                <figcaption>WS16 GTIIT acquisition board</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="ar-board">
+            <div>
+              <h4>JBD Driver v0p4 display driver board</h4>
+              <ul>
+                <li>The TXU0304PWR four-channel level translator interfaces the microcontroller with the optical module over SPI.</li>
+                <li>The TLV75518PDBVR LDO, TPS62841DLCR buck converter, and LM27761DSGR inverting charge pump generate the 1.8 V I/O, 1.2 V, and −2.0 V VCOM rails, respectively.</li>
+                <li>The Si2301 P-channel MOSFET provides battery input reverse-polarity protection, and the SRV05-4 ESD protection array protects the four SPI lines.</li>
+                <li>The JBD J013G01VGA30D1N optical module features a 0.13-inch, 640 × 480 monochrome green MicroLED display and connects to the driver board through a separate flexible cable.</li>
+              </ul>
+            </div>
+            <div class="section-media ar-board-image">
+              <figure class="portfolio-media">
+                <a href="./media/ar/jbd-display-driver.png" target="_blank" rel="noopener" aria-label="View JBD Driver v0p4 display driver board at full size"><img src="./media/ar/jbd-display-driver.png" alt="JBD Driver v0p4 display driver board" width="140" height="386" loading="lazy" decoding="async"></a>
+                <figcaption>JBD Driver v0p4</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" id="ar-features" aria-labelledby="ar-features-title" data-section="features">
+          <h2 id="ar-features-title">Key features</h2>
+          <dl class="ar-specs">
+            <div><dt>EEG acquisition</dt><dd>16 channels</dd></div>
+            <div><dt>MicroLED display</dt><dd>640 × 480</dd></div>
+            <div><dt>Wireless link</dt><dd>Bluetooth Low Energy</dd></div>
+          </dl>
+          <div class="section-media"></div>
+        </section>
+
+        <section class="chapter" id="ar-contribution" aria-labelledby="ar-contribution-title" data-section="contribution">
+          <h2 id="ar-contribution-title">My contributions</h2>
+          <p>I have served as hardware lead since March 2026, overseeing device preparation and application development.</p>
+          <h3>Main board design for miniaturization and integration</h3>
+          <p>I independently handled the entire hardware design process. This included debugging using the nRF52840DK modular development board and designing the driver circuit board for the optical engine. I also developed the firmware with SES (SEGGER Embedded Studio) to enable the AR glasses' core functions, ultimately completing the entire system. This resulted in the successful implementation of image decoding and display capabilities on the AR glasses, with the complete system integrated into the AR eyewear frame.</p>
+          <div class="section-media"></div>
+        </section>
+
+        <section class="chapter" id="ar-workflow" aria-labelledby="ar-workflow-title" data-section="workflow">
+          <h2 id="ar-workflow-title">System workflow</h2>
+          <h3>Signal processing implementation</h3>
+          <ul>
+            <li>Reads synchronized 24-bit samples from two ADS1298 devices over SPI whenever the ADC data-ready interrupt fires. The firmware converts the ADC codes to input-referred voltages using the reference voltage and programmed gain.</li>
+            <li>Uses a third-order cascaded integrator-comb (CIC) filter to reduce the sample rate from 500 to 125 samples/s per channel in EEG mode, and from 500 to 250 samples/s per channel in ECG mode. EMG mode streams at 1,000 samples/s per channel.</li>
+            <li>Provides an optional second-order digital high-pass filter to attenuate baseline drift and low-frequency components. The cutoff is 2.5 Hz for EEG, 0.25 Hz for ECG, and 20 Hz for EMG. The filter is disabled by default.</li>
+            <li>Packages data from the enabled channels for BLE streaming. Each packet includes a sequence counter that allows the host to detect gaps in the data stream.</li>
+          </ul>
+          <h3>Firmware architecture</h3>
+          <ul>
+            <li>Runs modular firmware on the nRF52840, with separate components for ADS1298 acquisition, digital filtering, BLE communication, and JBD013 display control.</li>
+            <li>Registers EEG, ECG, and EMG as separate ASHOS tasks. A connected host can select channels, configure data formatting and high-pass filtering, and start or stop one acquisition mode at a time.</li>
+            <li>Streams waveform data to the host over BLE and receives display commands over the same connection. The firmware queues display commands and processes them in the main loop, where it updates the JBD013 optical module over SPI.</li>
+            <li>Outputs firmware diagnostics through SEGGER RTT for bench debugging.</li>
+          </ul>
+          <div class="section-media"></div>
+        </section>
+
+        <section class="chapter" id="ar-hardware" aria-labelledby="ar-hardware-title" data-section="hardware">
+          <h2 id="ar-hardware-title">Hardware design</h2>
+          <h3>PCB architecture</h3>
+          <div class="ar-board">
+            <div>
+              <h4>WS16 GTIIT 16-channel acquisition board</h4>
+              <ul>
+                <li>Uses a four-layer, 0.8 mm PCB layout. The first inner copper layer provides a solid ground region beneath the analog front end, while the second inner layer carries power distribution and ground regions.</li>
+                <li>Supplies the ADS1298 analog circuitry from a dedicated 3.3 V rail generated by the LP5907 low-noise regulator. The analog supply and the MCU logic supply use separate power branches.</li>
+                <li>Uses a shared clock and START signal to synchronize the two ADS1298 devices. The electrode inputs and common reference connect through a dedicated connector, while a separate 18-pin FPC interface carries power, display SPI, and control signals to the driver board.</li>
+              </ul>
+            </div>
+            <div class="section-media ar-board-image">
+              <figure class="portfolio-media">
+                <a href="./media/ar/ws16-pcb-layout.png" target="_blank" rel="noopener" aria-label="View WS16 GTIIT PCB layout at full size"><img src="./media/ar/ws16-pcb-layout.png" alt="WS16 GTIIT PCB layout" width="762" height="384" loading="lazy" decoding="async"></a>
+                <figcaption>WS16 GTIIT PCB layout</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="ar-board">
+            <div>
+              <h4>JBD Driver v0p4 display driver board</h4>
+              <ul>
+                <li>Uses a compact, two-layer, 1.6 mm PCB with components mounted on both sides. Ground copper pours on both layers provide return paths for the power and SPI circuits.</li>
+                <li>Generates three display supply rails locally: 1.8 V for the I/O interface, 1.2 V for the optical module, and −2.0 V for VCOM. Each rail has a test point and a 0 Ω jumper footprint so it can be checked separately before connecting the optical load.</li>
+                <li>Routes SPI from the acquisition board through the TXU0304 level translator to the optical module. Separate connectors serve the 18-pin host cable and the 14-pin optical module cable.</li>
+              </ul>
+            </div>
+            <div class="section-media ar-board-image">
+              <figure class="portfolio-media">
+                <a href="./media/ar/jbd-pcb-layout.png" target="_blank" rel="noopener" aria-label="View JBD Driver v0p4 PCB layout at full size"><img src="./media/ar/jbd-pcb-layout.png" alt="JBD Driver v0p4 PCB layout" width="228" height="540" loading="lazy" decoding="async"></a>
+                <figcaption>JBD Driver v0p4 PCB layout</figcaption>
+              </figure>
+            </div>
+          </div>
+          <h3>Mechanical design of the AR glasses enclosure</h3>
+          <h4>Front frame and optical mount</h4>
+          <ul>
+            <li>Adapted the existing 155 mm-wide glasses frame for a fixed-temple prototype.</li>
+            <li>Designed an adjustable cradle near the left front corner to position the MicroLED projector during optical alignment.</li>
+            <li>Reduced the height of the brow bar from 10.2 mm to 5.2 mm while retaining a covered channel for the 3 mm-wide electrode flex cable.</li>
+          </ul>
+          <h4>Temple housings</h4>
+          <ul>
+            <li>Arranged the projector, JBD driver board, 16-channel acquisition board, and removable battery tray from front to rear along the left temple. The two rigid PCBs are mounted on edge against the sidewall and are accessible through a removable side cover.</li>
+            <li>Designed a slimmer right temple to route the electrode flex cable. Both temples have rear openings for the left and right electrode interfaces.</li>
+            <li>Exported the housings, covers, and brackets as STL files for 3D-printed fit checks.</li>
+          </ul>
+          <div class="section-media ar-enclosure">
+            <figure class="portfolio-media">
+              <a href="./media/ar/ar-glasses-enclosure.png" target="_blank" rel="noopener" aria-label="View AR glasses enclosure CAD render at full size"><img src="./media/ar/ar-glasses-enclosure.png" alt="AR glasses enclosure CAD render" width="648" height="289" loading="lazy" decoding="async"></a>
+              <figcaption>CAD render of the AR glasses enclosure</figcaption>
+            </figure>
+          </div>
+          <h3>Gallery</h3>
+          <div class="section-media ar-gallery">
+            <figure class="portfolio-media">
+              <a href="./media/ar/jbd-driver-front.png" target="_blank" rel="noopener" aria-label="View JBD display driver board front at full size"><img src="./media/ar/jbd-driver-front.png" alt="JBD display driver board front" width="265" height="728" loading="lazy" decoding="async"></a>
+              <figcaption>Display driver board front</figcaption>
+            </figure>
+            <figure class="portfolio-media">
+              <a href="./media/ar/jbd-driver-back.png" target="_blank" rel="noopener" aria-label="View JBD display driver board back at full size"><img src="./media/ar/jbd-driver-back.png" alt="JBD display driver board back" width="262" height="714" loading="lazy" decoding="async"></a>
+              <figcaption>Display driver board back</figcaption>
+            </figure>
+            <figure class="portfolio-media">
+              <a href="./media/ar/ws16-acquisition-back.png" target="_blank" rel="noopener" aria-label="View WS16 GTIIT acquisition board back at full size"><img src="./media/ar/ws16-acquisition-back.png" alt="WS16 GTIIT acquisition board back" width="841" height="385" loading="lazy" decoding="async"></a>
+              <figcaption>Acquisition board back</figcaption>
+            </figure>
+            <figure class="portfolio-media">
+              <a href="./media/ar/ws16-acquisition-front.png" target="_blank" rel="noopener" aria-label="View WS16 GTIIT acquisition board front at full size"><img src="./media/ar/ws16-acquisition-front.png" alt="WS16 GTIIT acquisition board front" width="841" height="385" loading="lazy" decoding="async"></a>
+              <figcaption>Acquisition board front</figcaption>
+            </figure>
+            <figure class="portfolio-media">
+              <a href="./media/ar/board-flex-view-1.png" target="_blank" rel="noopener" aria-label="View Board-to-board flex cable view 1 at full size"><img src="./media/ar/board-flex-view-1.png" alt="Board-to-board flex cable view 1" width="280" height="416" loading="lazy" decoding="async"></a>
+              <figcaption>Board interconnect view 1</figcaption>
+            </figure>
+            <figure class="portfolio-media">
+              <a href="./media/ar/board-flex-view-2.png" target="_blank" rel="noopener" aria-label="View Board-to-board flex cable view 2 at full size"><img src="./media/ar/board-flex-view-2.png" alt="Board-to-board flex cable view 2" width="280" height="416" loading="lazy" decoding="async"></a>
+              <figcaption>Board interconnect view 2</figcaption>
+            </figure>
+            <div class="ar-gallery-wide">
+              <figure class="portfolio-media">
+                <a href="./media/ar/electrode-flex.png" target="_blank" rel="noopener" aria-label="View Electrode flex cable at full size"><img src="./media/ar/electrode-flex.png" alt="Electrode flex cable" width="1221" height="107" loading="lazy" decoding="async"></a>
+                <figcaption>Electrode flex cable</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <template id="heater-draft">
+      <article class="project" id="heater" aria-labelledby="heater-title" data-project="">
+        <div class="project-cover" data-cover="">
+          <div class="cover-placeholder">Project cover photo</div>
+        </div>
+
+        <header class="project-intro">
+          <h1 id="heater-title">EMG-triggered thin-film heater</h1>
+          <p class="summary">A wearable prototype that uses surface EMG to trigger liquid-metal thin-film heating.</p>
+          <dl class="project-meta">
+            <div><dt>Role</dt><dd>EMG acquisition, driver electronics, and firmware</dd></div>
+            <div><dt>Key components</dt><dd>ADS1292 · nRF52832</dd></div>
+          </dl>
+        </header>
+
+        <div class="project-body">
+          <section class="chapter" id="heater-overview" aria-labelledby="heater-overview-title" data-section="overview">
+            <h2 id="heater-overview-title">Project overview</h2>
+            <p class="draft-prompt">Add a short introduction and the problem the project addresses.</p>
+            <div class="section-media"></div>
+          </section>
+
+          <section class="chapter" id="heater-system" aria-labelledby="heater-system-title" data-section="system">
+            <h2 id="heater-system-title">The system</h2>
+            <p class="draft-prompt">Describe the main parts and how they fit together.</p>
+            <div class="section-media"></div>
+          </section>
+
+          <section class="chapter" id="heater-features" aria-labelledby="heater-features-title" data-section="features">
+            <h2 id="heater-features-title">Key features</h2>
+            <p class="draft-prompt">List the functions worth showing. Add numbers where you have measurements.</p>
+            <div class="section-media"></div>
+          </section>
+
+          <section class="chapter" id="heater-contribution" aria-labelledby="heater-contribution-title" data-section="contribution">
+            <h2 id="heater-contribution-title">My contributions</h2>
+            <p class="draft-prompt">Describe what you personally designed, built, programmed, or tested.</p>
+            <div class="section-media"></div>
+          </section>
+
+          <section class="chapter" id="heater-workflow" aria-labelledby="heater-workflow-title" data-section="workflow">
+            <h2 id="heater-workflow-title">System workflow</h2>
+            <p class="draft-prompt">Add a flowchart or block diagram and a short description of the signal or control path.</p>
+            <div class="section-media"></div>
+          </section>
+
+          <section class="chapter" id="heater-hardware" aria-labelledby="heater-hardware-title" data-section="hardware">
+            <h2 id="heater-hardware-title">Hardware design</h2>
+            <p class="draft-prompt">Add board photos, assembly details, and any design decisions you want to explain.</p>
+            <div class="section-media"></div>
+          </section>
+        </div>
+      </article>
+    </template>
+
+    <article class="project" id="platform" aria-labelledby="platform-title" data-project="">
+      <div class="cloud-hero">
+        <header class="project-intro">
+          <h1 id="platform-title">Yan Lab Physiological Signal Cloud Analysis Platform</h1>
+          <p class="summary">Wireless biosignal recording and analysis across mobile devices, the web, and Tencent Cloud.</p>
+          <dl class="project-meta">
+            <div><dt>Role</dt><dd>Acquisition hardware, application, and cloud backend</dd></div>
+            <div><dt>Tools</dt><dd>WeChat Mini Program · Tencent Cloud</dd></div>
+          </dl>
+          <a class="cloud-demo-link" href="#platform-demo">Watch the operation demo</a>
+        </header>
+
+        <div class="project-cover" data-cover="">
+          <div class="cover-placeholder">Project cover video</div>
+          <figure class="portfolio-media cloud-demo" id="platform-demo">
+            <video controls="" playsinline="" preload="metadata" width="592" height="1280" aria-label="Cloud platform operation demo">
+              <source src="./media/cloud/cloud-platform-demo.mp4" type="video/mp4">
+              <a href="./media/cloud/cloud-platform-demo.mp4">Open the operation demo video</a>
+            </video>
+            <figcaption>Platform operation demo</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="project-body">
+        <section class="chapter" id="platform-overview" aria-labelledby="platform-overview-title" data-section="overview">
+          <h2 id="platform-overview-title">Project overview</h2>
+          <p>Leveraging Tencent Cloud CloudBase, Cloud Object Storage (COS), and Serverless Cloud Function (SCF), the Yan Lab Physiological Signal Cloud Analysis Platform integrates the WeSys 16-channel data acquisition board, an Android app, a WeChat mini-program, and a web-based workstation. Researchers can collect and view waveforms in real-time during experiments using a mobile device, upload the recordings to the cloud, and subsequently access the same datasets via a web browser or the WeChat mini-program to perform analyses, review reports, and export results.</p>
+          <div class="section-media"></div>
+        </section>
+
+        <section class="chapter" id="platform-system" aria-labelledby="platform-system-title" data-section="system">
+          <h2 id="platform-system-title">The system</h2>
+          <h3>Android app design</h3>
+          <div class="section-media">
+            <figure class="portfolio-media cloud-image" style="--cloud-image-width: 657.333px">
+              <a href="./media/cloud/android-app-design.png" target="_blank" rel="noopener" aria-label="Open the original image">
+                <img src="./media/cloud/android-app-design.png" width="1269" height="516" alt="Three Android app screens showing single-channel ECG and 16-channel EEG monitoring" loading="lazy" decoding="async">
+              </a>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter" id="platform-features" aria-labelledby="platform-features-title" data-section="features">
+          <h2 id="platform-features-title">Key features</h2>
+          <h3>WeChat Mini Program for iOS and Android</h3>
+          <div class="cloud-features">
+            <div>
+              <h3>Data acquisition</h3>
+              <p>Connect to the WeSys 16-channel acquisition board via Bluetooth to collect ECG, EEG, and EMG signals. You can select specific channels, view real-time waveforms, and mark experimental intervals. Additionally, when recording EEG, you can trigger SSVEP visual stimuli and log the timing of these stimuli. Data is saved in CSV format.</p>
+              <h3>Data storage</h3>
+              <p>After logging in, you can browse cloud-stored acquisition records by user or subject, and preview, download, or export files. Signal data, interval markers, and stimulus logs from the same recording session are stored in a single directory for easy retrieval.</p>
+            </div>
+            <div class="section-media">
+              <figure class="portfolio-media cloud-image" style="--cloud-image-width: 156px">
+                <a href="./media/cloud/wechat-mini-program.png" target="_blank" rel="noopener" aria-label="Open the original image">
+                  <img src="./media/cloud/wechat-mini-program.png" width="295" height="556" alt="WeChat Mini Program home screen with data acquisition, storage, analysis, and firmware update options" loading="lazy" decoding="async">
+                </a>
+              </figure>
+            </div>
+          </div>
+          <h3>Data analysis</h3>
+          <p>Select a CSV file from the cloud to generate an analysis report for ECG or EEG data. ECG reports include heart rate, RR intervals, and heart rate variability (HRV), while EEG reports provide multi-channel waveforms, power spectra, and frequency band distributions. If stimulus logs are available, the system can also analyze SSVEP responses. Generated PDF reports can be accessed via your report history.</p>
+          <h3>Firmware updates</h3>
+          <p>Select the desired firmware version and target acquisition board within the mini-program to initiate a wireless update via Bluetooth. The interface displays the progress of the connection, data transfer, verification, and completion; should the connection be interrupted, you can retry the process within the current session.</p>
+        </section>
+
+        <section class="chapter" id="platform-contribution" aria-labelledby="platform-contribution-title" data-section="contribution">
+          <h2 id="platform-contribution-title">My contributions</h2>
+          <p>I developed the WeChat Mini Program for live monitoring and built the Tencent Cloud backend for signal storage and analysis.</p>
+          <div class="section-media"></div>
+        </section>
+
+        <section class="chapter" id="platform-workflow" aria-labelledby="platform-workflow-title" data-section="workflow">
+          <h2 id="platform-workflow-title">System workflow</h2>
+          <ol class="cloud-workflow">
+            <li>Record a session from the WeSys board and add interval markers or stimulus events as needed.</li>
+            <li>Upload the signal CSV and event files to the cloud, where they are grouped by recording session.</li>
+            <li>Open a recording in the WeChat Mini Program or web workstation for analysis and export.</li>
+          </ol>
+          <div class="section-media"></div>
+        </section>
+
+        <section class="chapter" id="platform-hardware" aria-labelledby="platform-hardware-title" data-section="hardware">
+          <h2 id="platform-hardware-title">Hardware design</h2>
+          <h3>Additional hardware designs</h3>
+          <div class="section-media">
+            <figure class="portfolio-media cloud-image" style="--cloud-image-width: 657.333px">
+              <a href="./media/cloud/additional-hardware.png" target="_blank" rel="noopener" aria-label="Open the original image">
+                <img src="./media/cloud/additional-hardware.png" width="1266" height="383" alt="Three hardware prototypes for biosignal recording, heating, and in vitro device control" loading="lazy" decoding="async">
+              </a>
+            </figure>
+          </div>
+        </section>
+      </div>
+    </article>
+  </main>
+</div>
+
+
+</body></html>
