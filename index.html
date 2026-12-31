@@ -6,6 +6,8 @@
   <meta name="description" content="Mingzhe Wang’s selected hardware projects in wearable bioelectronics and electrophysiology.">
   <title>Mingzhe Wang | Hardware Portfolio</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./media/ar/pearl/viewer.css">
+  <script defer src="./media/ar/pearl/viewer.js"></script>
   <script src="./portfolio.js" defer=""></script>
 <style data-id="immersive-translate-input-injected-css"></style></head>
 <body>
@@ -26,12 +28,15 @@
     </nav>
     <nav class="chapter-nav" aria-label="On this page">
       <p class="nav-heading">On this page</p>
+      <a hidden href="#ar-assembly" data-section-link="assembly" id="ar-nav-assembly">Interactive model</a>
       <a href="#ecg-overview" data-section-link="overview">Project overview</a>
       <a href="#ecg-system" data-section-link="system">The system</a>
       <a href="#ecg-features" data-section-link="features">Key features</a>
       <a href="#ecg-contribution" data-section-link="contribution">My contributions</a>
       <a href="#ecg-workflow" data-section-link="workflow">System workflow</a>
       <a href="#ecg-hardware" data-section-link="hardware">Hardware design</a>
+      <a hidden href="#ar-bench" data-section-link="bench" id="ar-nav-bench">Bench tests</a>
+      <a hidden href="#ar-inspector" data-section-link="inspector" id="ar-nav-inspector">Inside the frame</a>
     </nav>
   </aside>
 
@@ -159,29 +164,51 @@
     </article>
 
     <article class="project" id="ar" aria-labelledby="ar-title" data-project="">
-      <div class="ar-hero">
-        <header class="project-intro">
-          <h1 id="ar-title">Augmented reality glasses for decoding visual imagery from 16-channel EEG</h1>
-          <p class="summary">A wearable prototype that presents visual stimuli, records EEG wirelessly, and visualizes decoded imagery.</p>
+      <header class="pearl-intro">
+        <h1 id="ar-title">AR glasses for 16-channel EEG</h1>
+        <p>A left-eye display presents visual stimuli while the glasses record EEG and stream it wirelessly for visual imagery decoding research.</p>
+      </header>
+      <section id="ar-assembly" class="pearl" aria-label="Pearl White glasses assembly" data-section="assembly" data-mode="film">
+    <div class="pw-window">
+      <div class="pw-screen">
+        <video playsinline muted loop preload="none" width="1920" height="1080" poster="./media/ar/pearl/pearl.webp" aria-label="Silent animation of the Pearl White AR glasses separating into their component layers and coming back together." src="./media/ar/pearl/assembly.mp4" controls></video>
+        <div class="pw-viewport" hidden>
+          <img alt="Pearl White frame" class="pw-fallback" src="./media/ar/pearl/pearl.webp" decoding="async">
+          <canvas hidden aria-label="3D glasses model. Use arrow keys to rotate, plus and minus to zoom, and Home to reset." tabindex="0"></canvas>
+          <div class="pw-markers"></div>
+        </div>
+      </div>
+      <div class="pw-rail">
+        <span class="pw-color">Pearl White</span>
+        <div class="pw-switch" role="group" aria-label="Presentation mode"><button type="button" class="pw-film" aria-label="Play assembly film" title="Play assembly film" aria-pressed="true"><svg class="ic-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m10 9 5 3-5 3Z"/></svg>Film</button><button type="button" class="pw-inspect" aria-label="Explore 3D model" title="Explore 3D model" aria-pressed="false"><svg class="ic-cube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10 M8 4.5l9 5"/></svg>Explore 3D</button></div>
+      </div>
+      <div class="pw-hud">
+        <div class="pw-filmbar">
+          <button type="button" class="pw-toggle" aria-label="Play" title="Play" ><svg class="ic-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M6 4v16l13-8z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="4" d="M8 5v14m8-14v14"/></svg></button>
+          <time class="pw-time">0:00</time><input class="pw-timeline" type="range" min="0" max="16" step=".01" value="0" aria-label="Film position"><time>0:16</time>
+        </div>
+        <div class="pw-orbitbar" hidden>
+          <span class="pw-help"><svg class="ic-orbit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="5"/><path d="m5 17 2-1-1-3m6-11v20" /></svg><span>Drag to rotate</span></span>
+          <span class="pw-status" role="status"></span><button type="button" class="pw-mark" aria-label="Show labels" title="Show labels" aria-pressed="false"><svg class="ic-label" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="17" r="2.5"/><path d="m7 15 7-8h7m-6 4h6"/></svg><span>Labels</span></button><button type="button" class="pw-out" aria-label="Zoom out" title="Zoom out" ><svg class="ic-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" class="pw-in" aria-label="Zoom in" title="Zoom in" ><svg class="ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button><button type="button" class="pw-reset" aria-label="Reset view" title="Reset view" ><svg class="ic-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.6 7M4 4v6h6"/></svg></button>
+        </div>
+        <button type="button" class="pw-full" aria-label="Enter fullscreen" title="Enter fullscreen" ><svg class="ic-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg><svg class="ic-reduce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4m11-5v5h5M4 15h5v5m6 0v-5h5"/></svg></button>
+      </div>
+    </div>
+    <div class="pw-controls" hidden>
+      <div class="pw-views" role="group" aria-label="Assembly views"><button type="button" data-view="0" aria-pressed="true">Assembled</button><button type="button" data-view="1" aria-pressed="false">Transparent</button><button type="button" data-view="2" aria-pressed="false">Exploded</button><button type="button" data-view="3" aria-pressed="false">Electronics</button><button type="button" data-view="4" aria-pressed="false">Flex routing</button><button type="button" data-view="5" aria-pressed="false">Optics</button></div>
+      <label class="pw-split" hidden>Separation <input type="range" min="0" max="100" step="1" value="100" aria-label="Assembly separation"><output>100%</output></label>
+    </div>
+    <div class="pw-readout" aria-live="polite"><strong></strong><span></span></div>
+  </section>
+      <div class="project-body">
+        <section class="chapter" id="ar-overview" aria-labelledby="ar-overview-title" data-section="overview">
+          <h2 id="ar-overview-title">Project overview</h2>
           <dl class="project-meta">
             <div><dt>Role</dt><dd>Hardware lead since March 2026</dd></div>
             <div><dt>Key components</dt><dd>ADS1298 · nRF52840 · JBD MicroLED</dd></div>
           </dl>
-        </header>
-
-        <div class="project-cover" data-cover="">
-          <div class="cover-placeholder">Project cover photo</div>
-          <figure class="portfolio-media">
-            <img src="./media/ar/ar-glasses-cover.jpg" alt="AR glasses hardware prototype overview" width="1024" height="1536" fetchpriority="high" decoding="async">
-          </figure>
-        </div>
-      </div>
-
-      <div class="project-body">
-        <section class="chapter" id="ar-overview" aria-labelledby="ar-overview-title" data-section="overview">
-          <h2 id="ar-overview-title">Project overview</h2>
-          <p>I co-led this project and share first authorship. We developed a pair of AR glasses designed for the decoding and visualization of visual imagery. While presenting visual stimuli, the glasses simultaneously capture 16-channel EEG signals, which are then analyzed via a cloud-based platform. We employ machine learning models to identify the content of a user’s mental imagery from these EEG signals and visualize the results. The hardware consists of a 16-channel EEG acquisition board, a programmable optical engine driver board, and optical waveguide lenses, with the two circuit boards connected via a flexible circuit. The EEG electrodes utilize detachable magnetic connectors, allowing for individual replacement. The acquisition board transmits EEG data wirelessly via Bluetooth, enabling the device to function simultaneously as an image display and an EEG recording system.</p>
-          <div class="section-media"></div>
+          <p>I co-led this project and share first authorship. Our team studies how to reconstruct imagined visual content from EEG signals. The glasses send recordings over Bluetooth Low Energy to a host for cloud analysis and can display the resulting images.</p>
+          <p>I designed the electronics to fit two rigid circuit boards and a battery in the left temple. A flexible circuit runs across the brow to reach the right electrode interface, keeping the opposite temple slim.</p>
         </section>
 
         <section class="chapter" id="ar-system" aria-labelledby="ar-system-title" data-section="system">
@@ -237,8 +264,8 @@
         <section class="chapter" id="ar-contribution" aria-labelledby="ar-contribution-title" data-section="contribution">
           <h2 id="ar-contribution-title">My contributions</h2>
           <p>I have served as hardware lead since March 2026, overseeing device preparation and application development.</p>
-          <h3>Main board design for miniaturization and integration</h3>
-          <p>I independently handled the entire hardware design process. This included debugging using the nRF52840DK modular development board and designing the driver circuit board for the optical engine. I also developed the firmware with SES (SEGGER Embedded Studio) to enable the AR glasses' core functions, ultimately completing the entire system. This resulted in the successful implementation of image decoding and display capabilities on the AR glasses, with the complete system integrated into the AR eyewear frame.</p>
+          <h3>Electronics, firmware and integration</h3>
+          <p>I prototyped the controller with the nRF52840 DK, designed the acquisition and optical driver boards, and wrote the firmware in SEGGER Embedded Studio. I also designed the flex circuits and enclosure to bring the display and EEG electronics into one frame.</p>
           <div class="section-media"></div>
         </section>
 
@@ -296,6 +323,14 @@
               </figure>
             </div>
           </div>
+          <h3>Flexible circuit design</h3>
+          <p>Each of the three flexible circuits solves a different routing problem inside the frame.</p>
+          <dl class="pw-design">
+            <div><dt>R4 · Board link</dt><dd>The 18-pin flex turns between the side of the acquisition board and the end of the display driver. Its curved path leaves room for the bend near the connector.</dd></div>
+            <div><dt>A2.1 · Optical link</dt><dd>The short flex exits the front of the driver board toward the projector. Polyimide and FR-4 stiffeners support the connectors while the middle section bends around the mount.</dd></div>
+            <div><dt>V3 · Electrodes</dt><dd>The short branch runs to the left magnetic connector. The longer branch follows the brow to the right connector. Each nine-contact interface carries eight channels. The remaining contacts carry the reference on the left and the bias drive on the right.</dd></div>
+          </dl>
+          <button type="button" class="pw-jump" data-preset="4">Trace the electrode flex in 3D <span aria-hidden="true">↗</span></button>
           <h3>Mechanical design of the AR glasses enclosure</h3>
           <h4>Front frame and optical mount</h4>
           <ul>
@@ -309,11 +344,19 @@
             <li>Designed a slimmer right temple to route the electrode flex cable. Both temples have rear openings for the left and right electrode interfaces.</li>
             <li>Exported the housings, covers, and brackets as STL files for 3D-printed fit checks.</li>
           </ul>
-          <div class="section-media ar-enclosure">
+          <button type="button" class="pw-jump" data-preset="2">Explore the exploded assembly <span aria-hidden="true">↗</span></button>
+          <p class="pw-note">The Pearl White finish is a design study. The v0p4 enclosure model includes the V3 flex and a placeholder battery. The final fit and optical alignment require physical checks.</p>
+        </section>
+        <section class="chapter" id="ar-bench" aria-labelledby="ar-bench-title" data-section="bench">
+          <h2 id="ar-bench-title">Bench tests</h2>
+          <div class="pw-bench">
             <figure class="portfolio-media">
-              <a href="./media/ar/ar-glasses-enclosure.png" target="_blank" rel="noopener" aria-label="View AR glasses enclosure CAD render at full size"><img src="./media/ar/ar-glasses-enclosure.png" alt="AR glasses enclosure CAD render" width="648" height="289" loading="lazy" decoding="async"></a>
-              <figcaption>CAD render of the AR glasses enclosure</figcaption>
+              <a href="./media/ar/pearl/bench.jpg" target="_blank" rel="noopener"><img src="./media/ar/pearl/bench.jpg" alt="The connected driver and acquisition boards on the bench, with green light visible at the MicroLED optical module." width="1280" height="1707" loading="lazy"></a>
+              <figcaption>Green output from the MicroLED on the bench.</figcaption>
             </figure>
+            <div><p>I measured the three display supply rails under load and confirmed a Bluetooth Low Energy connection to the acquisition board.</p>
+            <p>With the optical module connected directly to the driver, I observed green light from the projector. This test isolated the display from the separate A2.1 flex and waveguide.</p>
+            <dl class="pw-results"><div><dt>Display I/O</dt><dd>+1.8 V</dd></div><div><dt>Module supply</dt><dd>+1.2 V</dd></div><div><dt>VCOM</dt><dd>−2.0 V</dd></div></dl></div>
           </div>
           <h3>Gallery</h3>
           <div class="section-media ar-gallery">
@@ -348,6 +391,15 @@
               </figure>
             </div>
           </div>
+          <section class="ar-study" id="ar-inspector" aria-labelledby="inspector-label" data-section="inspector">
+            <div class="study-heading">
+              <h4 id="inspector-label">Inside the frame</h4>
+              <a href="./media/ar/pearl/inspection.html" target="_blank" rel="noopener">Open full view <span aria-hidden="true">↗</span></a>
+            </div>
+            <p>Follow the electrode flex from the acquisition board to both temples. Select a label for a close-up, double-click a part to isolate it, or use <strong>Pin tracing</strong> to follow one signal.</p>
+            <iframe title="Inside the frame — 3D assembly and electrode routing" allowfullscreen data-study="./media/ar/pearl/inspection.html" loading="lazy"></iframe>
+            <p class="study-note">This model shows the V3 electrode flex. The V3.1 revision changed the stiffeners at the magnetic connectors.</p>
+          </section>
         </section>
       </div>
     </article>
