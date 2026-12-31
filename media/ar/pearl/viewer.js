@@ -12,7 +12,7 @@ const views=[
  ['Electrode routing','The short branch feeds the left electrode connector. The long branch crosses the brow to reach the right temple.'],
  ['Left-eye optics','The MicroLED projector sits beside the waveguide. A short flex connects it to the driver in the left temple.']
 ];
-const filmText=['Assembly film','The Pearl White frame opens to reveal the optics, circuit boards and flexible interconnects.'];
+const filmText=['Assembly and EEG setup','See how the glasses fit together, where the EEG electrodes connect and how a visual cue appears in the display.'];
 const points=[
  ['Waveguide','The waveguide directs the projected image toward the wearer’s left eye.',[34,0,0],[3,-58,-6]],
  ['Projector','The green JBD MicroLED module projects a 640 × 480 image into the waveguide.',[65,6,8],[8,0,7]],
@@ -48,18 +48,32 @@ function playback(){
 }
 function playing(){panel.classList.toggle('pw-playing',!video.paused);btn($('toggle'),video.paused?'Play':'Pause')}
 function time(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
-function progress(){
- const t=video.currentTime;
- $('timeline').value=t;$('timeline').style.setProperty('--v',(100*t/16)+'%');
- $('time').textContent=time(t);
- $('timeline').setAttribute('aria-valuetext',time(t)+' of 0:16');
+const timeline=$('timeline'),durationLabel=timeline.nextElementSibling;
+function syncDuration(){
+ const seconds=video.duration;
+ if(!Number.isFinite(seconds)||seconds<=0)return;
+ timeline.max=String(seconds);
+ const tenths=Math.round(seconds*10);
+ durationLabel.textContent=time(tenths/10)+(tenths%10?'.'+tenths%10:'');
+ progress();
 }
+function progress(){
+ const duration=Number(timeline.max),t=clamp(video.currentTime,0,duration);
+ timeline.value=t;
+ timeline.style.setProperty('--v',(100*t/duration)+'%');
+ const label=t>=duration?durationLabel.textContent:time(t);
+ $('time').textContent=label;
+ timeline.setAttribute('aria-valuetext',label+' of '+durationLabel.textContent);
+}
+video.addEventListener('loadedmetadata',syncDuration);
+video.addEventListener('durationchange',syncDuration);
+syncDuration();
 function clock(){progress();if(!video.paused)requestAnimationFrame(clock)}
 video.controls=false;
 video.addEventListener('play',()=>{playing();clock()});
 video.addEventListener('pause',playing);video.addEventListener('timeupdate',progress);
 $('toggle').onclick=video.onclick=()=>{stop=!video.paused;if(stop)video.pause();else play()};
-$('timeline').oninput=e=>{video.currentTime=+e.target.value;progress()};
+timeline.oninput=e=>{video.currentTime=+e.target.value;progress()};
 document.addEventListener('visibilitychange',playback);
 new IntersectionObserver(q=>{inView=q[0].intersectionRatio>=.24;playback()},{threshold:[0,.24]}).observe($('window'));
 function syncNav(){
