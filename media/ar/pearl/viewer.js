@@ -37,8 +37,12 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(n,hi));
 function btn(b,label){b.setAttribute('aria-label',label);b.title=label}
 function press(b,on){b.setAttribute('aria-pressed',String(on))}
-function play(){if(video.paused)video.play().catch(()=>playing())}
+function showPoster(){
+ if(!video.hasAttribute('poster'))video.poster=video.dataset.poster;
+}
+function play(){showPoster();if(video.paused)video.play().catch(()=>playing())}
 function playback(){
+ if(mode==='film'&&inView)showPoster();
  if(mode==='film'&&inView&&!document.hidden&&!stop&&!panel.closest('article').hidden)play();
  else video.pause();
 }
@@ -62,6 +66,17 @@ function syncNav(){
  const active=!document.querySelector('#ar').hidden;
  for(const id of ['assembly','bench','inspector'])document.querySelector('#ar-nav-'+id).hidden=!active;
  if(!active){video.pause();if(panel.classList.contains('pw-expanded'))leave()}
+}
+// The other project's demo should not compete with the assembly or inspector.
+const cloudDemo=document.querySelector('#platform video');
+function syncCloud(){
+ if(!cloudDemo)return;
+ if(cloudDemo.closest('article').hidden)cloudDemo.pause();
+ else if(cloudDemo.preload==='none')cloudDemo.preload='metadata';
+}
+if(cloudDemo){
+ new MutationObserver(syncCloud).observe(cloudDemo.closest('article'),{attributes:true,attributeFilter:['hidden']});
+ document.addEventListener('DOMContentLoaded',syncCloud);
 }
 new MutationObserver(syncNav).observe(document.querySelector('#ar'),{attributes:true,attributeFilter:['hidden']});
 let yBefore=0;
@@ -98,11 +113,12 @@ function setMode(which,v=0){
  const film=mode==='film';video.hidden=!film;stage.hidden=film;
  $('filmbar').hidden=!film;$('orbitbar').hidden=film;$('controls').hidden=film;
  press($('film'),film);press($('inspect'),!film);
- if(film){captions(filmText);playback();return}
+ if(film){showPoster();captions(filmText);playback();return}
  video.pause();choose(v);
  if(!loading&&!render&&!failed){
   loading=true;status.textContent='Loading model…';
-  const s=document.createElement('script');s.src=new URL('model.js',base);s.onerror=fallback;document.head.append(s)
+  if(!$('fallback').hasAttribute('src'))$('fallback').src=video.dataset.poster;
+  loadAssembly();
  }
 }
 $('inspect').onclick=()=>{if(mode!=='model')setMode('model',index)};
@@ -353,14 +369,102 @@ function setup(meta,bytes){
   canvas.hidden=false;$('fallback').hidden=true
  }
 }
-window.pearlScene=async(meta,gz)=>{
+function decodeModel(raw) {
+  const end = raw.indexOf(10);
+  if (end < 0) throw Error("Invalid mesh header");
+  const meta = JSON.parse(new TextDecoder().decode(raw.subarray(0, end)));
+  const history = raw[end + 1], modes = end + 2;
+  let vp = modes + meta.length, fp = vp, size = 0, cap = 0;
+  for (const [n, m] of meta) {
+    fp += n * 9;
+    size += n * 10 + m * (n > 65534 ? 4 : 2);
+    cap = Math.max(cap, n, m);
+  }
+  const bytes = new Uint8Array(size);
+  const verts = new Uint8Array(cap * 10), hist = new Uint32Array(256);
+  let order = new Uint32Array(cap), rank = new Uint32Array(cap), out = 0;
+  for (let part = 0; part < meta.length; ++part) {
+    const [n, m] = meta[part], mask = raw[modes + part];
+    // Positions use two byte planes per axis. Normals use one.
+    for (let c = 0; c < 6; ++c) {
+      const pair = c < 3, delta = mask & (1 << c);
+      let value = 0;
+      for (let i = 0, p = pair ? c * 2 : c + 3; i < n; ++i, p += 10) {
+        value = (delta ? value : 0) + raw[vp + i] + (pair ? raw[vp + i + n] << 8 : 0);
+        verts[p] = value;
+        if (pair) verts[p + 1] = value >>> 8;
+      }
+      vp += pair ? n * 2 : n;
+    }
+    // Restore the original unsigned bytewise sort and inverse permutation.
+    for (let i = 0; i < n; ++i) order[i] = i;
+    for (let k = 8; k >= 0; --k) {
+      hist.fill(0);
+      for (let i = 0; i < n; ++i) ++hist[verts[i * 10 + k]];
+      for (let i = 0, sum = 0; i < 256; ++i) {
+        const count = hist[i];
+        hist[i] = sum;
+        sum += count;
+      }
+      for (let i = 0; i < n; ++i) {
+        const id = order[i];
+        rank[hist[verts[id * 10 + k]]++] = id;
+      }
+      const tmp = order; order = rank; rank = tmp;
+    }
+    for (let i = 0; i < n; ++i) {
+      const id = order[i];
+      rank[id] = i;
+      for (let j = 0; j < 10; ++j) bytes[out++] = verts[id * 10 + j];
+    }
+    // 0 introduces a vertex, small codes reference a recent index.
+    let next = 0;
+    for (let i = 0; i < m; ++i) {
+      const code = raw[fp + i] | raw[fp + m + i] << 8 | raw[fp + 2 * m + i] << 16;
+      const id = code === 0 ? next++ : code <= history ? order[i - code] : next + history - code;
+      order[i] = id;
+      const index = rank[id];
+      bytes[out++] = index; bytes[out++] = index >>> 8;
+      if (n > 65534) { bytes[out++] = index >>> 16; bytes[out++] = index >>> 24; }
+    }
+    if (next !== n) throw Error("Invalid mesh indices");
+    fp += m * 3;
+  }
+  if (fp !== raw.length || out !== size) throw Error("Invalid mesh size");
+  return {meta, bytes};
+}
+
+async function readGeometry(url, onProgress) {
+  const response = await fetch(url, {cache:'force-cache', priority:'high'});
+  if (!response.ok || !response.body) throw Error('Mesh request failed (' + response.status + ')');
+  const size = Number(response.headers.get('content-length'));
+  let received = 0, last = -1;
+  let input = response.body;
+  if (size && typeof TransformStream !== 'undefined') {
+    input = input.pipeThrough(new TransformStream({
+      transform(chunk, controller) {
+        received += chunk.length;
+        const percent = Math.floor(100 * received / size);
+        if (percent !== last) onProgress(last = percent);
+        controller.enqueue(chunk);
+      }
+    }));
+  }
+  const stream = input.pipeThrough(new DecompressionStream('gzip'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function loadAssembly(){
  try{
-  const packed=Uint8Array.from(atob(gz),c=>c.charCodeAt(0));
-  const stream=new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'));
-  const bytes=new Uint8Array(await new Response(stream).arrayBuffer());
+  if(typeof DecompressionStream==='undefined'||!canvas.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,preserveDrawingBuffer:false})){
+   fallback();return;
+  }
+  const raw=await readGeometry(new URL('assembly-863283aa8a.bin',base), n=>{
+    status.textContent=n<100?'Loading '+n+'%':'Rendering…';
+  });
+  const {meta,bytes}=decodeModel(raw);
   render=setup(meta,bytes);status.textContent='';draw()
  }catch(err){console.warn(err);fallback()}
-};
+}
 stop=reduce.matches||!!navigator.connection?.saveData;
 captions(filmText);playing();progress();viaHash();
 document.addEventListener('DOMContentLoaded',syncNav);
@@ -369,7 +473,7 @@ document.addEventListener('DOMContentLoaded',syncNav);
 (() => {
  const frame=document.querySelector('[data-study]');
  function load(){
-   if(!frame.hasAttribute('src')) frame.src=frame.dataset.study;
+   if(!frame.hasAttribute('src')){frame.loading='eager';frame.src=frame.dataset.study;}
  }
  if('IntersectionObserver' in window){
    const observer=new IntersectionObserver(items=>{
@@ -379,4 +483,21 @@ document.addEventListener('DOMContentLoaded',syncNav);
  }else load();
  if(location.hash==='#ar-inspector')load();
  document.getElementById('ar-nav-inspector').addEventListener('click',load);
+})();
+
+(() => {
+  // Avoid downloading offscreen PCB photos when opening a deep link to the 3D view.
+  const photos=document.querySelectorAll('img[data-gallery-src]');
+  function reveal(img){
+    img.src=img.dataset.gallerySrc;
+    img.removeAttribute('data-gallery-src');
+  }
+  if(!('IntersectionObserver' in window)){photos.forEach(reveal);return}
+  const nearby=new IntersectionObserver(entries=>{
+    for(const entry of entries)if(entry.isIntersecting){
+      nearby.unobserve(entry.target);
+      reveal(entry.target);
+    }
+  },{rootMargin:'140px 0px 480px'});
+  photos.forEach(img=>nearby.observe(img));
 })();

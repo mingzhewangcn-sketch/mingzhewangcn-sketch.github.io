@@ -5,9 +5,18 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Mingzhe Wang’s selected hardware projects in wearable bioelectronics and electrophysiology.">
   <title>Mingzhe Wang | Hardware Portfolio</title>
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" sizes="any">
+  <style>html.opening-ar #ecg,html.opening-ar #platform{display:none}</style>
+  <script>
+    if (/^#ar(?:-|$)/.test(location.hash)) {
+      document.documentElement.classList.add('opening-ar');
+      document.addEventListener('DOMContentLoaded',()=>document.documentElement.classList.remove('opening-ar'));
+    }
+  </script>
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./media/ar/pearl/viewer.css">
-  <script defer src="./media/ar/pearl/viewer.js"></script>
+  <script defer src="./media/ar/pearl/viewer.js?v=1c588a72"></script>
   <script src="./portfolio.js" defer=""></script>
 <style data-id="immersive-translate-input-injected-css"></style></head>
 <body>
@@ -53,7 +62,7 @@
         </header>
         <div class="project-cover" data-cover="">
           <figure class="portfolio-media ecg-media" style="--ecg-image-width:376.25px">
-            <a href="./media/ecg/patch-prototype.png" target="_blank" rel="noopener" aria-label="View patch prototype at full size"><img src="./media/ecg/patch-prototype.png" alt="Assembled ECG patch shown flat and during twisting" width="449" height="316" decoding="async"></a>
+            <a href="./media/ecg/patch-prototype.png" target="_blank" rel="noopener" aria-label="View patch prototype at full size"><img loading="lazy" src="./media/ecg/patch-prototype.png" alt="Assembled ECG patch shown flat and during twisting" width="449" height="316" decoding="async"></a>
           </figure>
         </div>
       </div>
@@ -171,9 +180,9 @@
       <section id="ar-assembly" class="pearl" aria-label="Pearl White glasses assembly" data-section="assembly" data-mode="film">
     <div class="pw-window">
       <div class="pw-screen">
-        <video playsinline muted loop preload="none" width="1920" height="1080" poster="./media/ar/pearl/pearl.webp" aria-label="Silent animation of the Pearl White AR glasses separating into their component layers and coming back together." src="./media/ar/pearl/assembly.mp4" controls></video>
+        <video playsinline muted loop preload="none" width="1920" height="1080" data-poster="./media/ar/pearl/pearl.webp" aria-label="Silent animation of the Pearl White AR glasses separating into their component layers and coming back together." src="./media/ar/pearl/assembly.mp4" controls></video>
         <div class="pw-viewport" hidden>
-          <img alt="Pearl White frame" class="pw-fallback" src="./media/ar/pearl/pearl.webp" decoding="async">
+          <img alt="Pearl White frame" class="pw-fallback" decoding="async">
           <canvas hidden aria-label="3D glasses model. Use arrow keys to rotate, plus and minus to zoom, and Home to reset." tabindex="0"></canvas>
           <div class="pw-markers"></div>
         </div>
@@ -361,32 +370,32 @@
           <h3>Gallery</h3>
           <div class="section-media ar-gallery">
             <figure class="portfolio-media">
-              <a href="./media/ar/jbd-driver-front.png" target="_blank" rel="noopener" aria-label="View JBD display driver board front at full size"><img src="./media/ar/jbd-driver-front.png" alt="JBD display driver board front" width="265" height="728" loading="lazy" decoding="async"></a>
+              <a href="./media/ar/jbd-driver-front.png" target="_blank" rel="noopener" aria-label="View JBD display driver board front at full size"><img data-gallery-src="./media/ar/jbd-driver-front.png" alt="JBD display driver board front" width="265" height="728" loading="lazy" decoding="async"></a>
               <figcaption>Display driver board front</figcaption>
             </figure>
             <figure class="portfolio-media">
-              <a href="./media/ar/jbd-driver-back.png" target="_blank" rel="noopener" aria-label="View JBD display driver board back at full size"><img src="./media/ar/jbd-driver-back.png" alt="JBD display driver board back" width="262" height="714" loading="lazy" decoding="async"></a>
+              <a href="./media/ar/jbd-driver-back.png" target="_blank" rel="noopener" aria-label="View JBD display driver board back at full size"><img data-gallery-src="./media/ar/jbd-driver-back.png" alt="JBD display driver board back" width="262" height="714" loading="lazy" decoding="async"></a>
               <figcaption>Display driver board back</figcaption>
             </figure>
             <figure class="portfolio-media">
-              <a href="./media/ar/ws16-acquisition-back.png" target="_blank" rel="noopener" aria-label="View WS16 GTIIT acquisition board back at full size"><img src="./media/ar/ws16-acquisition-back.png" alt="WS16 GTIIT acquisition board back" width="841" height="385" loading="lazy" decoding="async"></a>
+              <a href="./media/ar/ws16-acquisition-back.png" target="_blank" rel="noopener" aria-label="View WS16 GTIIT acquisition board back at full size"><img data-gallery-src="./media/ar/ws16-acquisition-back.png" alt="WS16 GTIIT acquisition board back" width="841" height="385" loading="lazy" decoding="async"></a>
               <figcaption>Acquisition board back</figcaption>
             </figure>
             <figure class="portfolio-media">
-              <a href="./media/ar/ws16-acquisition-front.png" target="_blank" rel="noopener" aria-label="View WS16 GTIIT acquisition board front at full size"><img src="./media/ar/ws16-acquisition-front.png" alt="WS16 GTIIT acquisition board front" width="841" height="385" loading="lazy" decoding="async"></a>
+              <a href="./media/ar/ws16-acquisition-front.png" target="_blank" rel="noopener" aria-label="View WS16 GTIIT acquisition board front at full size"><img data-gallery-src="./media/ar/ws16-acquisition-front.png" alt="WS16 GTIIT acquisition board front" width="841" height="385" loading="lazy" decoding="async"></a>
               <figcaption>Acquisition board front</figcaption>
             </figure>
             <figure class="portfolio-media">
-              <a href="./media/ar/board-flex-view-1.png" target="_blank" rel="noopener" aria-label="View Board-to-board flex cable view 1 at full size"><img src="./media/ar/board-flex-view-1.png" alt="Board-to-board flex cable view 1" width="280" height="416" loading="lazy" decoding="async"></a>
+              <a href="./media/ar/board-flex-view-1.png" target="_blank" rel="noopener" aria-label="View Board-to-board flex cable view 1 at full size"><img data-gallery-src="./media/ar/board-flex-view-1.png" alt="Board-to-board flex cable view 1" width="280" height="416" loading="lazy" decoding="async"></a>
               <figcaption>Board interconnect view 1</figcaption>
             </figure>
             <figure class="portfolio-media">
-              <a href="./media/ar/board-flex-view-2.png" target="_blank" rel="noopener" aria-label="View Board-to-board flex cable view 2 at full size"><img src="./media/ar/board-flex-view-2.png" alt="Board-to-board flex cable view 2" width="280" height="416" loading="lazy" decoding="async"></a>
+              <a href="./media/ar/board-flex-view-2.png" target="_blank" rel="noopener" aria-label="View Board-to-board flex cable view 2 at full size"><img data-gallery-src="./media/ar/board-flex-view-2.png" alt="Board-to-board flex cable view 2" width="280" height="416" loading="lazy" decoding="async"></a>
               <figcaption>Board interconnect view 2</figcaption>
             </figure>
             <div class="ar-gallery-wide">
               <figure class="portfolio-media">
-                <a href="./media/ar/electrode-flex.png" target="_blank" rel="noopener" aria-label="View Electrode flex cable at full size"><img src="./media/ar/electrode-flex.png" alt="Electrode flex cable" width="1221" height="107" loading="lazy" decoding="async"></a>
+                <a href="./media/ar/electrode-flex.png" target="_blank" rel="noopener" aria-label="View Electrode flex cable at full size"><img data-gallery-src="./media/ar/electrode-flex.png" alt="Electrode flex cable" width="1221" height="107" loading="lazy" decoding="async"></a>
                 <figcaption>Electrode flex cable</figcaption>
               </figure>
             </div>
@@ -474,7 +483,7 @@
         <div class="project-cover" data-cover="">
           <div class="cover-placeholder">Project cover video</div>
           <figure class="portfolio-media cloud-demo" id="platform-demo">
-            <video controls="" playsinline="" preload="metadata" width="592" height="1280" aria-label="Cloud platform operation demo">
+            <video controls="" playsinline="" preload="none" width="592" height="1280" aria-label="Cloud platform operation demo">
               <source src="./media/cloud/cloud-platform-demo.mp4" type="video/mp4">
               <a href="./media/cloud/cloud-platform-demo.mp4">Open the operation demo video</a>
             </video>
